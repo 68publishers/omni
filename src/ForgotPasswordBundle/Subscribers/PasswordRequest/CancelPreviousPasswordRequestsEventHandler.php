@@ -12,6 +12,7 @@ use SixtyEightPublishers\ArchitectureBundle\Event\EventHandlerInterface;
 use SixtyEightPublishers\ForgotPasswordBundle\ReadModel\View\PasswordRequestView;
 use SixtyEightPublishers\ForgotPasswordBundle\Domain\Event\PasswordChangeRequested;
 use SixtyEightPublishers\ForgotPasswordBundle\Domain\Command\CancelPasswordRequestCommand;
+use SixtyEightPublishers\ForgotPasswordBundle\Domain\Exception\PasswordStatusChangeException;
 use SixtyEightPublishers\ForgotPasswordBundle\ReadModel\Query\FindRequestedPasswordChangesQuery;
 
 #[AsMessageHandler(bus: 'event')]
@@ -50,11 +51,16 @@ final class CancelPreviousPasswordRequestsEventHandler implements EventHandlerIn
 
 				$deviceInfo = $event->requestDeviceInfo();
 
-				$this->commandBus->dispatch(CancelPasswordRequestCommand::create(
-					$item->id->toString(),
-					$deviceInfo->ipAddress()->value(),
-					$deviceInfo->userAgent()->value()
-				));
+				try {
+					$this->commandBus->dispatch(CancelPasswordRequestCommand::create(
+						$item->id->toString(),
+						$deviceInfo->ipAddress()->value(),
+						$deviceInfo->userAgent()->value()
+					));
+				} catch (PasswordStatusChangeException $e) {
+					# finished in the meantime, e.g. canceled by a concurrent request for the same email address
+					continue;
+				}
 			}
 		}
 	}
