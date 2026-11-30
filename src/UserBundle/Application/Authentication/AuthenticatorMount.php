@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Application\Authentication;
 
+use SensitiveParameter;
 use SixtyEightPublishers\UserBundle\Application\Exception\AuthenticatorResolvingException;
 
 final class AuthenticatorMount implements AuthenticatorInterface
@@ -33,7 +34,7 @@ final class AuthenticatorMount implements AuthenticatorInterface
 	 *
 	 * @throws \SixtyEightPublishers\UserBundle\Application\Exception\AuthenticatorResolvingException
 	 */
-	public function authenticate(string $username, string $password): Identity
+	public function authenticate(string $username, #[SensitiveParameter] string $password): Identity
 	{
 		if (FALSE === mb_strpos($username, self::SEPARATOR)) {
 			if (NULL === $this->defaultAuthenticator) {

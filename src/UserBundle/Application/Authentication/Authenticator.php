@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Application\Authentication;
 
+use SensitiveParameter;
 use SixtyEightPublishers\UserBundle\Domain\ValueObject\Password;
 use SixtyEightPublishers\ArchitectureBundle\Bus\QueryBusInterface;
 use SixtyEightPublishers\UserBundle\ReadModel\View\CredentialsView;
@@ -25,7 +26,7 @@ final class Authenticator implements AuthenticatorInterface
 	/**
 	 * {@inheritDoc}
 	 */
-	public function authenticate(string $username, string $password): Identity
+	public function authenticate(string $username, #[SensitiveParameter] string $password): Identity
 	{
 		$credentials = $this->queryBus->dispatch(GetCredentialsQuery::create($username));
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\ForgotPasswordBundle\Domain\Command;
 
+use SensitiveParameter;
 use SixtyEightPublishers\ArchitectureBundle\Command\AbstractCommand;
 
 final class CompletePasswordRequestCommand extends AbstractCommand
@@ -16,7 +17,7 @@ final class CompletePasswordRequestCommand extends AbstractCommand
 	 *
 	 * @return static
 	 */
-	public static function create(string $passwordRequestId, string $password, string $ipAddress, string $userAgent): self
+	public static function create(string $passwordRequestId, #[SensitiveParameter] string $password, string $ipAddress, string $userAgent): self
 	{
 		return self::fromParameters([
 			'password_request_id' => $passwordRequestId,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Domain\ValueObject;
 
+use SensitiveParameter;
 use SixtyEightPublishers\UserBundle\Domain\PasswordHashAlgorithmInterface;
 use SixtyEightPublishers\ArchitectureBundle\Domain\ValueObject\StringValueObjectInterface;
 
@@ -18,7 +19,7 @@ final class Password implements StringValueObjectInterface
 	/**
 	 * {@inheritDoc}
 	 */
-	public static function fromValue(string $value): self
+	public static function fromValue(#[SensitiveParameter] string $value): self
 	{
 		$password = new self();
 		$password->value = $value;

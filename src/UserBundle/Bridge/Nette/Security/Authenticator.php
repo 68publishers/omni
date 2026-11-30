@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Bridge\Nette\Security;
 
+use SensitiveParameter;
 use Nette\Security\IIdentity as NetteIdentityInterface;
 use SixtyEightPublishers\UserBundle\Domain\ValueObject\UserId;
 use Nette\Security\Authenticator as NetteAuthenticatorInterface;
@@ -35,7 +36,7 @@ final class Authenticator implements NetteAuthenticatorInterface, NetteIdentityH
 	 *
 	 * @throws \SixtyEightPublishers\UserBundle\Application\Exception\AuthenticationException
 	 */
-	public function authenticate(string $user, string $password): NetteIdentityInterface
+	public function authenticate(string $user, #[SensitiveParameter] string $password): NetteIdentityInterface
 	{
 		$identity = $this->authenticator->authenticate($user, $password);
 		$identity = Identity::of($identity);

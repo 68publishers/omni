@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Domain\ValueObject;
 
+use SensitiveParameter;
 use SixtyEightPublishers\ArchitectureBundle\Domain\ValueObject\StringValueObjectInterface;
 
 final class HashedPassword implements StringValueObjectInterface
@@ -38,7 +39,7 @@ final class HashedPassword implements StringValueObjectInterface
 	 *
 	 * @return bool
 	 */
-	public function verify(Password $password): bool
+	public function verify(#[SensitiveParameter] Password $password): bool
 	{
 		return password_verify($password->value(), $this->value());
 	}

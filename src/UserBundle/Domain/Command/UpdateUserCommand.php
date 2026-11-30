@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Domain\Command;
 
+use SensitiveParameter;
 use SixtyEightPublishers\ArchitectureBundle\Command\AbstractCommand;
 
 final class UpdateUserCommand extends AbstractCommand
@@ -99,7 +100,7 @@ final class UpdateUserCommand extends AbstractCommand
 	 *
 	 * @return $this
 	 */
-	public function withPassword(string $password): self
+	public function withPassword(#[SensitiveParameter] string $password): self
 	{
 		return $this->withParam('password', $password);
 	}

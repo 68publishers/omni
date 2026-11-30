@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SixtyEightPublishers\UserBundle\Domain\Command;
 
+use SensitiveParameter;
 use SixtyEightPublishers\ArchitectureBundle\Command\AbstractCommand;
 
 final class CreateUserCommand extends AbstractCommand
@@ -19,7 +20,7 @@ final class CreateUserCommand extends AbstractCommand
 	 *
 	 * @return static
 	 */
-	public static function create(string $username, ?string $password, string $emailAddress, string $firstname, string $surname, array $roles = [], ?string $userId = NULL): self
+	public static function create(string $username, #[SensitiveParameter] ?string $password, string $emailAddress, string $firstname, string $surname, array $roles = [], ?string $userId = NULL): self
 	{
 		return self::fromParameters([
 			'username' => $username,
